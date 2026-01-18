@@ -1,0 +1,44 @@
+<div>
+  <h1 class="font-bold text-4xl">Carts</h1>
+  <div class="container mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6">Your Shopping Cart</h1>
+
+  <% if @cart.line_items.empty? %>
+    <p class="text-gray-600">Your cart is empty. <%= link_to 'Start shopping', products_path, class: "text-blue-500 underline" %></p>
+  <% else %>
+    <div class="space-y-4">
+      <% @cart.line_items.each do |item| %>
+        <div class="flex items-center justify-between border-b pb-4">
+          <div class="flex gap-4">
+            <img src="<%= item.product.image_url %>" class="h-16 w-16 object-contain">
+            <div>
+              <h3 class="font-semibold"><%= item.product.name %></h3>
+              <p class="text-sm text-gray-500">$<%= item.product.price %> each</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="flex items-center border rounded">
+              <%= button_to "-", line_item_path(item, adjustment: 'decrease'), method: :patch, class: "px-3 py-1 bg-gray-100" %>
+              <span class="px-4"><%= item.quantity %></span>
+              <%= button_to "+", line_item_path(item, adjustment: 'increase'), method: :patch, class: "px-3 py-1 bg-gray-100" %>
+            </div>
+            
+            <p class="font-bold w-24 text-right">$<%= item.product.price * item.quantity %></p>
+            
+            <%= button_to "Remove", line_item_path(item), method: :delete, class: "text-red-500 text-sm" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-8 text-right">
+      <h2 class="text-2xl font-bold">Total: $<%= @cart.line_items.to_a.sum { |item| item.product.price * item.quantity } %></h2>
+      <div class="mt-4 flex justify-end gap-4">
+        <%= button_to "Empty Cart", cart_path(@cart), method: :delete, data: { confirm: 'Are you sure?' }, class: "text-gray-500 px-4 py-2" %>
+        <%= link_to "Checkout", new_order_path, class: "bg-blue-600 text-white px-6 py-2 rounded font-bold" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+</div>

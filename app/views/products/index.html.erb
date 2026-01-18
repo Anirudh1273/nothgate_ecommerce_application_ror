@@ -1,0 +1,57 @@
+<div class="bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-10">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-gray-900">Welcome to Northgate</h1>
+        <p class="mt-2 text-sm text-gray-500">Check out our latest collection</p>
+      </div>
+
+      <%= form_with url: products_path, method: :get, class: "mt-4 md:mt-0 flex w-full md:w-auto" do |f| %>
+        <%= f.text_field :query, 
+            placeholder: "Search products...", 
+            value: params[:query],
+            class: "block w-full rounded-l-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm md:w-64" %>
+        <%= f.submit "Search", class: "cursor-pointer inline-flex items-center justify-center rounded-r-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" %>
+      <% end %>
+    </div>
+
+    <% if @products.any? %>
+      <div class="grid grid-cols-1 gap-y-10 gap-x-6 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-8">
+        <% @products.each do |product| %>
+          <div class="group relative flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition hover:shadow-md">
+            <div class="aspect-w-1 aspect-h-1 w-full bg-gray-200 sm:aspect-w-7 sm:aspect-h-7">
+              <% if product.image_url.present? %>
+                <img src="<%= product.image_url %>" alt="<%= product.name %>" class="h-64 w-full object-contain object-center p-4">
+              <% else %>
+                <div class="flex h-64 items-center justify-center text-gray-400">No Image</div>
+              <% end %>
+            </div>
+
+            <div class="flex flex-1 flex-col p-4 space-y-2">
+              <h3 class="text-sm font-medium text-gray-900">
+                <%= link_to product.name, product, class: "hover:text-blue-600" %>
+              </h3>
+              <p class="text-base font-bold text-gray-900">$<%= product.price %></p>
+              
+              <div class="mt-auto pt-4">
+                <%= button_to line_items_path(product_id: product.id), class: "w-full flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700" do %>
+                  Add to Cart
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No products found</h3>
+        <p class="mt-1 text-sm text-gray-500">Try adjusting your search query.</p>
+      </div>
+    <% end %>
+
+    <div class="mt-10 border-t pt-6 text-right">
+      <%= link_to "Add New Product", new_product_path, class: "text-sm font-medium text-blue-600 hover:text-blue-500" %>
+    </div>
+  </div>
+</div>

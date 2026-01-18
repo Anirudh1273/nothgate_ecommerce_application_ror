@@ -1,0 +1,60 @@
+<div>
+  <h1 class="font-bold text-4xl">Ordersh1>
+  <div class="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl w-full bg-white shadow-2xl rounded-2xl overflow-hidden">
+    
+    <div class="bg-green-600 px-8 py-6 text-center">
+      <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+        <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 class="text-3xl font-bold text-white tracking-wide">Order Placed!</h2>
+      <p class="text-green-100 mt-2">Thank you for shopping with Northgate.</p>
+    </div>
+
+    <div class="px-8 py-8 space-y-6">
+      
+      <div class="border-b border-gray-200 pb-6">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-gray-600">Order Reference:</span>
+          <span class="font-mono font-bold text-gray-900">#<%= @order.id.to_s.rjust(8, '0') %></span>
+        </div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-gray-600">Customer:</span>
+          <span class="font-medium text-gray-900"><%= @order.first_name %> <%= @order.last_name %></span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-gray-600">Delivery Address:</span>
+          <span class="font-medium text-gray-900 text-right"><%= @order.address %></span>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 rounded-lg p-4 flex items-start">
+        <div class="flex-shrink-0">
+          <svg class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-blue-800">Estimated Delivery Date</h3>
+          <p class="mt-1 text-lg font-bold text-blue-900">
+            <%= @order.delivery_date.strftime("%A, %B %d, %Y") %>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4">
+        <span class="text-xl font-bold text-gray-900">Total Amount</span>
+        <span class="text-2xl font-black text-blue-600">$<%= @order.total_price %></span>
+      </div>
+
+    </div>
+
+    <div class="bg-gray-50 px-8 py-6 flex justify-center">
+      <%= link_to "OK", root_path, class: "w-full sm:w-auto px-8 py-3 bg-blue-600 text-white font-bold rounded-lg shadow hover:bg-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-center" %>
+    </div>
+
+  </div>
+</div>
+</div>
